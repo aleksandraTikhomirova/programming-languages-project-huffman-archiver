@@ -28,9 +28,9 @@ fn run() -> Result<(), String> {
     let result = if args[0] == "compress" {
         haf::archive::compress(&data)?
     } else {
-        return Err("Распаковка появится на следующем этапе".into());
+        haf::archive::decompress(&data)?
     };
-    //create_new не позволяет случайно перезаписать существующий файл
+    //create_new не позволяет случайно перезаписать существующий файл.
     let mut file = OpenOptions::new()
         .write(true)
         .create_new(true)
